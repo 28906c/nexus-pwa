@@ -358,7 +358,14 @@ dialog pre{background:var(--bg);border:1px solid var(--edge);border-radius:12px;
 dialog article{background:var(--bg);border:1px solid var(--edge);border-radius:14px;padding:12px 14px;margin:10px 0}
 @keyframes dialogIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 dialog[open]{animation:dialogIn .16s ease-out}
-@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}.stat,.card{transition:none}.stat:hover{transform:none}}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#top{padding-top:env(safe-area-inset-top)}
+.hero .actions{display:flex;flex-wrap:wrap;gap:8px}.hero .actions button{margin-right:0}
+#dock button{transition:transform .12s ease,background-color .15s ease}#dock button:active{transform:scale(.95)}
+@media(max-width:950px){#top{height:auto;min-height:calc(74px + env(safe-area-inset-top))}#dock{padding-left:max(7px,env(safe-area-inset-left));padding-right:max(7px,env(safe-area-inset-right))}}
+@media(max-width:750px){#top{min-height:calc(65px + env(safe-area-inset-top))}.hero .actions{width:100%}}
+@media(max-width:370px){.hero .actions{width:100%;gap:6px}.hero .actions button{font-size:13px;padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}.stat,.card,#dock button,#dock button:active{transition:none}.stat:hover,#dock button:active{transform:none}}
 /* END PERSONAL_CSS */
 </style>
 <img id="faceAsset" alt="星曦" hidden>
@@ -4335,7 +4342,7 @@ function home(){
  const now=new Date(),h=now.getHours(),tasks=todayList(),done=tasks.filter(t=>t.done).length,soon=topList(),missed=soon.filter(t=>t.day<today).length
  const f=current(),newUser=state.opening===null&&!state.ledger.length&&!state.tasks.length&&!state.debts.length
  const desc=(newUser?['先安排今天的任务，','或记下第一笔消费。']:['今天完成 '+done+' / '+tasks.length+' 项'+(missed?' · '+missed+' 项已过期':''),f.due.length?'下笔还款'+dueLabel(f.due[0].day):'暂无待还本金']).map(s=>'<span class="briefPart">'+s+'</span>').join('')
- const hero='<div class="hero"><div class="intro"><div class="kicker">'+btn('assistant','问星曦','star','askStar')+'　'+ dayText(today)+'　星期'+'日一二三四五六'[now.getDay()]+'</div><h1>'+(h<6?'夜深了':h<12?'早上好':h<14?'中午好':h<18?'下午好':'晚上好')+'，宝宝</h1><p>'+desc+'</p><div class="actions">'+btn('task','添加任务','plus','white')+btn('out','记一笔','book','ghost')+'</div></div><div class="sky"><div class="halo"></div><span class="star1">'+icon('star',32)+'</span><span class="star2">'+icon('star',18)+'</span></div></div>'
+ const hero='<div class="hero"><div class="intro"><div class="kicker">'+btn('assistant','问星曦','star','askStar')+'　'+ dayText(today)+'　星期'+'日一二三四五六'[now.getDay()]+'</div><h1>'+(h<6?'夜深了':h<12?'早上好':h<14?'中午好':h<18?'下午好':'晚上好')+'，宝宝</h1><p>'+desc+'</p><div class="actions">'+btn('task','添加任务','plus','white')+btn('out','记一笔','book','ghost')+btn('note','速记','inbox','ghost')+'</div></div><div class="sky"><div class="halo"></div><span class="star1">'+icon('star',32)+'</span><span class="star2">'+icon('star',18)+'</span></div></div>'
  const summary='<div class="stats">'+stat('账面余额',cash(f.cash),f.cash===null?'设置期初余额':'月底前预留 '+cash(f.reserved),f.cash===null?'opening':'ledger')+stat('本月消费',cash(f.out),f.budget?(f.budget<f.out?'超出预算 ':'剩余预算 ')+cash(Math.abs(f.budget-f.out)):'设置本月预算',f.budget?'ledger':'budget','mint')+stat('剩余欠款',cash(f.owed),f.due.length?'下期 '+f.due[0].day:'登记一笔欠款',f.due.length?'debt':'borrow','peach')+'</div>'
  const selected=focusScope==='all'?soon:soon.filter(t=>focusScope==='today'?t.day===today:t.day<today)
  const scopes=[['all','待办',soon.length],['today','今天',soon.length-missed],['late','逾期',missed]]
@@ -9096,7 +9103,7 @@ function repaint(){
  if(locked)return
  const saved=trial?'样例体验':busy?'正在保存':saveFailed?'保存异常':!db?'临时模式':vault?'已加密':revision?'已存本机':'本地自动保存'
  document.body.classList.toggle('light',state.light)
- $('side').innerHTML='<button class="brand" data-do="home">'+logo+'Nexus OS</button>'+navGroups()+'<div class="bottom">'+btn('demo',trial?'返回个人模式':'切换演示','cards','demoButton')+'<p>'+(trial?'样例体验':'个人模式')+'　/　V1.1 Alpha 11</p></div>'
+ $('side').innerHTML='<button class="brand" data-do="home">'+logo+'Nexus OS</button>'+navGroups()+'<div class="bottom">'+btn('demo',trial?'返回个人模式':'切换演示','cards','demoButton')+'<p>'+(trial?'样例体验':'个人模式')+'　/　V1.1 Alpha 12</p></div>'
  $('top').innerHTML='<div class="left">'+ib('more','menu','全部应用')+'<div class="pageName"><b>'+links[page][0]+'</b><span class="clock">'+today+'　<span id="clock">'+timeText()+'</span></span></div></div><div class="right"><button type="button" data-do="data" class="saved '+(!db||saveFailed?'bad':'')+'"><i></i>'+saved+'</button>'+ib('mask','eye',state.hidden?'显示金额':'隐藏金额')+ib('history','recent','最近操作')+btn('quick','新建　Q','plus','primary')+'</div>'
  $('status').innerHTML=trial?'<div class="trialBar"><span>样例体验 · 刷新后重置</span>'+btn('personal','返回个人模式','','link')+'</div>':(!db||saveFailed)?'<div class="notice">'+(saveFailed?'写入失败，本次修改没有生效。请导出当前副本后重新载入。':'本地存储暂时不可用，当前记录仅在本页有效，关闭前请导出。')+btn('export','导出副本','','link')+btn('refresh','重新载入','','link')+'</div>':''
  versionNotice()
@@ -9286,12 +9293,20 @@ function quick(q = '') {
   const input = $('commandQuery');
   input.value = q;
 
+  const quickOps = [
+    ['out', '记一笔消费', 'book'],
+    ['note', '收件箱速记', 'inbox'],
+    ['task', '安排任务', 'calendar'],
+    ['kbNew', '写笔记', 'note']
+  ];
+
   const render = () => {
     const list = commandList(input.value);
     const section = (name, rows) => (rows.length ? '<h3>' + name + '</h3>' + tiles(rows) : '');
     const recent = recentViews.map(k => ['nav:' + k, ...links[k]]);
     const topSections = !input.value.trim()
-      ? section('常用操作', pinnedOps.map(k => commands.find(r => r[0] === k))) +
+      ? section('3 秒速记', quickOps) +
+        section('常用操作', pinnedOps.map(k => commands.find(r => r[0] === k))) +
         section('最近访问', recent)
       : '';
     const hint =
@@ -9844,4 +9859,4 @@ document.body.appendChild(document.getElementById(isExample?'example':'personal'
 window.addEventListener('hashchange',()=>{if((location.hash==='#demo')!==isExample||(location.hash==='#trial')!==initialTrial||deviceMode()!==firstDevice)location.reload()})
 if(isExample){document.title='Nexus OS · V0.7 演示空间';openExample()}
 else openPersonal().catch(e=>{document.getElementById('screen').textContent='无法打开个人工作台。请重新载入。';console.error(e)})
-</script><script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})}if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(()=>{})}catch{}}</script></body></html>
+</script><script>(()=>{let userRefresh=false,updateShown=false,pendingWorker=null;const getBanner=()=>{let el=document.getElementById('nexusPwaBanner');if(!el){el=document.createElement('div');el.id='nexusPwaBanner';el.setAttribute('role','status');el.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(82px + env(safe-area-inset-bottom));z-index:9;display:none;align-items:center;gap:10px;max-width:min(92vw,460px);padding:9px 12px 9px 16px;border-radius:14px;background:var(--panel);color:var(--ink);border:1px solid var(--edge);box-shadow:0 8px 32px rgba(0,0,0,.28);font-size:13px;';document.body.appendChild(el)}return el};const hideBanner=()=>{const el=document.getElementById('nexusPwaBanner');if(el)el.style.display='none'};const showBanner=(text,btnLabel,onClick)=>{const el=getBanner();el.textContent='';const msg=document.createElement('span');msg.textContent=text;msg.style.flex='1';el.appendChild(msg);if(btnLabel&&onClick){const b=document.createElement('button');b.type='button';b.textContent=btnLabel;b.style.cssText='padding:6px 12px;min-height:34px;border-radius:10px;background:var(--primary);color:var(--primaryInk);font-size:13px;font-weight:600;border:0;cursor:pointer;flex:none;';b.onclick=onClick;el.appendChild(b)}const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','关闭提示');x.style.cssText='padding:4px 8px;min-height:34px;min-width:34px;border-radius:9px;background:transparent;color:var(--muted);font-size:16px;border:0;cursor:pointer;flex:none;';x.onclick=()=>{updateShown=false;hideBanner()};el.appendChild(x);el.style.display='flex'};const showOffline=()=>{if(updateShown)return;if(!navigator.onLine)showBanner('离线模式 · 数据保存在本机');else hideBanner()};window.addEventListener('offline',showOffline);window.addEventListener('online',showOffline);if(!navigator.onLine)setTimeout(showOffline,400);const showUpdate=w=>{if(!w||updateShown)return;pendingWorker=w;updateShown=true;showBanner('发现新版本，离线缓存已就绪','立即刷新',()=>{const dlg=document.getElementById('panel');if(dlg&&dlg.open){showBanner('请先保存或关闭当前弹窗，再点击刷新');return}userRefresh=true;pendingWorker.postMessage({type:'SKIP_WAITING'})})};if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){navigator.serviceWorker.addEventListener('controllerchange',()=>{const dlg=document.getElementById('panel');if(userRefresh&&!(dlg&&dlg.open))location.reload()});navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(reg=>{if(reg.waiting&&navigator.serviceWorker.controller)showUpdate(reg.waiting);reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller)showUpdate(nw)})})}).catch(()=>{})}if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(()=>{})}catch{}}})();</script></body></html>

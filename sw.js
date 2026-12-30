@@ -1,4 +1,4 @@
-const CACHE_NAME = "nexus-os-pwa-1bd86d42a44a";
+const CACHE_NAME = "nexus-os-pwa-2b600429033f";
 const CACHE_PREFIX = "nexus-os-pwa-";
 const PRECACHE = [
   "./",
@@ -14,8 +14,14 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(PRECACHE))
-      .then(() => self.skipWaiting())
+      .then(() => { if (!self.registration.active) return self.skipWaiting(); })
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', (event) => {
