@@ -362,10 +362,58 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #top{padding-top:env(safe-area-inset-top)}
 .hero .actions{display:flex;flex-wrap:wrap;gap:8px}.hero .actions button{margin-right:0}
 #dock button{transition:transform .12s ease,background-color .15s ease}#dock button:active{transform:scale(.95)}
-@media(max-width:950px){#top{height:auto;min-height:calc(74px + env(safe-area-inset-top))}#dock{padding-left:max(7px,env(safe-area-inset-left));padding-right:max(7px,env(safe-area-inset-right))}}
-@media(max-width:750px){#top{min-height:calc(65px + env(safe-area-inset-top))}.hero .actions{width:100%}}
+@media(max-width:950px){#top{height:auto;min-height:calc(64px + env(safe-area-inset-top))}#dock{padding-left:max(7px,env(safe-area-inset-left));padding-right:max(7px,env(safe-area-inset-right))}}
+@media(max-width:750px){#top{min-height:calc(56px + env(safe-area-inset-top))}.hero .actions{width:100%}}
 @media(max-width:370px){.hero .actions{width:100%;gap:6px}.hero .actions button{font-size:13px;padding:7px 10px}}
-@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}.stat,.card,#dock button,#dock button:active{transition:none}.stat:hover,#dock button:active{transform:none}}
+/* App Shell v2: desktop search capsule, frosted bars, compact Bento home, finance & reading polish */
+#top{height:70px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid color-mix(in srgb,var(--edge) 60%,transparent)}
+#side .sideSearch{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:6px 10px;margin:0 0 10px;background:var(--bg);border:1px solid var(--edge);border-radius:12px;color:var(--muted);font-size:13px;font-weight:450;justify-content:flex-start}
+#side .sideSearch:hover{background:var(--bg);border-color:var(--primary);color:var(--ink);filter:none}
+#side .sideSearch svg{color:var(--muted);margin-right:0}
+#side .sideSearch kbd{margin-left:auto;font-family:inherit;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;background:var(--panel);border:1px solid var(--edge);color:var(--muted);white-space:nowrap}
+.hero{padding:24px 30px}
+.stats{gap:14px;margin:16px 0}
+.stat{position:relative;overflow:hidden}
+.homePanels{gap:16px}
+.card{overflow:hidden}
+.item{padding:13px 6px;border-radius:12px;transition:background .15s ease}
+.focusTabs button{gap:5px}
+.balancePanel{background:linear-gradient(125deg,var(--hero-a),var(--hero-b) 58%,var(--hero-c))}
+.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--bg);padding:4px;border-radius:14px;border:1px solid var(--edge);max-width:100%;margin-bottom:14px}
+.tabs button{border-radius:10px;margin-right:0;min-height:36px;padding:6px 13px}
+.tabs .on{background:var(--panel);color:var(--primary);box-shadow:0 1px 4px rgba(0,0,0,.14);font-weight:650}
+.breakdown{border-radius:12px;padding:11px 8px;transition:background .15s ease}
+.breakdown .meter{height:9px;border-radius:99px}
+.kbMd{max-width:68ch;line-height:1.82}
+.kbMd pre{border:1px solid var(--edge);border-radius:12px}
+.kbMd blockquote{border-radius:0 10px 10px 0;padding:8px 14px}
+.kbRow{border-radius:12px;transition:background .15s ease}
+.kbRow:hover{background:color-mix(in srgb,var(--soft) 55%,transparent)}
+.labTabs,.labParts{background:var(--bg);padding:4px;border-radius:14px;border:1px solid var(--edge)}
+.labTabs button,.labParts button{border-radius:10px;min-height:38px}
+.labParts [aria-pressed=true],.labTabs [aria-pressed=true]{background:var(--panel);color:var(--primary);box-shadow:0 1px 4px rgba(0,0,0,.14);font-weight:650}
+.bPiece{box-shadow:var(--shadow-card);transition:border-color .15s ease}
+.learnStats div{border-radius:18px;border:1px solid var(--edge)}
+@media(max-width:950px){
+ #dock{background:color-mix(in srgb,var(--panel) 84%,transparent);backdrop-filter:blur(18px) saturate(165%);-webkit-backdrop-filter:blur(18px) saturate(165%);border-top:1px solid color-mix(in srgb,var(--edge) 80%,transparent)}
+ #dock .here{border-radius:14px}
+ #dock .create svg{box-shadow:0 4px 14px color-mix(in srgb,var(--primary) 42%,transparent)}
+}
+@media(max-width:750px){
+ .hero{padding:16px 15px;border-radius:20px}
+ .hero h1{font-size:22px;margin:6px 0 4px}
+ .hero p{min-height:0;font-size:13px}
+ .hero .sky{width:66px;height:66px;top:36%}
+ .hero .intro{width:79%}
+ .hero .actions{width:calc(100vw - 58px);max-width:calc(100% + 76px);flex-wrap:wrap;gap:6px;margin-top:10px}
+ .hero .actions button{padding:7px 11px;font-size:13px;min-height:38px}
+ .stats{gap:0;margin:13px 0}
+ .item{padding:12px 2px}
+ .tabs{width:100%}
+ .tabs button{flex:1 1 auto;justify-content:center;padding:6px 8px}
+ .kbMd{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}.stat,.card,.item,.breakdown,.kbRow,.bPiece,#dock button,#dock button:active{transition:none}.stat:hover,#dock button:active{transform:none}}
 /* END PERSONAL_CSS */
 </style>
 <img id="faceAsset" alt="星曦" hidden>
@@ -9103,7 +9151,7 @@ function repaint(){
  if(locked)return
  const saved=trial?'样例体验':busy?'正在保存':saveFailed?'保存异常':!db?'临时模式':vault?'已加密':revision?'已存本机':'本地自动保存'
  document.body.classList.toggle('light',state.light)
- $('side').innerHTML='<button class="brand" data-do="home">'+logo+'Nexus OS</button>'+navGroups()+'<div class="bottom">'+btn('demo',trial?'返回个人模式':'切换演示','cards','demoButton')+'<p>'+(trial?'样例体验':'个人模式')+'　/　V1.1 Alpha 12</p></div>'
+ $('side').innerHTML='<button class="brand" data-do="home">'+logo+'Nexus OS</button><button type="button" class="sideSearch" data-do="findOpen">'+icon('search',16)+'<span>搜索记录</span><kbd>Ctrl K</kbd></button>'+navGroups()+'<div class="bottom">'+btn('demo',trial?'返回个人模式':'切换演示','cards','demoButton')+'<p>'+(trial?'样例体验':'个人模式')+'　/　V1.1 Alpha 12</p></div>'
  $('top').innerHTML='<div class="left">'+ib('more','menu','全部应用')+'<div class="pageName"><b>'+links[page][0]+'</b><span class="clock">'+today+'　<span id="clock">'+timeText()+'</span></span></div></div><div class="right"><button type="button" data-do="data" class="saved '+(!db||saveFailed?'bad':'')+'"><i></i>'+saved+'</button>'+ib('mask','eye',state.hidden?'显示金额':'隐藏金额')+ib('history','recent','最近操作')+btn('quick','新建　Q','plus','primary')+'</div>'
  $('status').innerHTML=trial?'<div class="trialBar"><span>样例体验 · 刷新后重置</span>'+btn('personal','返回个人模式','','link')+'</div>':(!db||saveFailed)?'<div class="notice">'+(saveFailed?'写入失败，本次修改没有生效。请导出当前副本后重新载入。':'本地存储暂时不可用，当前记录仅在本页有效，关闭前请导出。')+btn('export','导出副本','','link')+btn('refresh','重新载入','','link')+'</div>':''
  versionNotice()

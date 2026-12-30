@@ -1,4 +1,4 @@
-const CACHE_NAME = "nexus-os-pwa-2b600429033f";
+const CACHE_NAME = "nexus-os-pwa-83c26ad107e5";
 const CACHE_PREFIX = "nexus-os-pwa-";
 const PRECACHE = [
   "./",
